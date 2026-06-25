@@ -1,0 +1,275 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: #f5f7fa;
+    color: #2c3e50;
+    overflow: hidden;
+}
+
+/* FIXNÍ ROZMĚRY PRO ÁMOS PANEL PODLE TVÉHO ZADÁNÍ */
+.app-container {
+    width: 1080px;
+    height: 1000px;
+    max-width: 1080px;
+    max-height: 1000px;
+    margin: 0 auto;
+    position: relative;
+    background-color: #f5f7fa;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* FIXNÍ HLAVIČKA S TITULEM */
+.app-main-header {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    width: 100%;
+    min-height: 70px;
+    margin-bottom: 20px;
+}
+
+.app-main-header h1 {
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: #1a252f;
+    line-height: 1;
+}
+
+.btn-back {
+    min-width: 120px;
+    min-height: 50px;
+    background-color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #2c3e50;
+    filter: drop-shadow(0px 6px 10px rgba(0, 0, 0, 0.08));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease;
+}
+
+.btn-primary, .btn-secondary {
+    min-height: 48px;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 12px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+.btn-primary { background-color: #28bebe; color: #ffffff; }
+.btn-secondary { background-color: #e2e8f0; color: #2c3e50; }
+.btn-danger {
+    min-height: 44px;
+    padding: 8px 16px;
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+}
+
+.btn-back:active, .btn-primary:active, .btn-secondary:active, .btn-danger:active, .country-tile-img-box:active {
+    transform: scale(0.96);
+    opacity: 0.9;
+}
+
+/* RESPONZIVNÍ STRÁNKY */
+.view {
+    display: none;
+    width: 100%;
+    height: calc(100% - 90px);
+}
+
+.view.active {
+    display: flex;
+    flex-direction: column;
+}
+
+#detail-view {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* DYNGRID PRO DLAŽDICE ÚROVNĚ 1 A ÚROVNĚ 2 */
+.countries-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.country-tile-img-box {
+    background-color: #ffffff;
+    aspect-ratio: 1 / 1;
+    border-radius: 24px;
+    overflow: hidden;
+    filter: drop-shadow(0px 6px 10px rgba(0, 0, 0, 0.08));
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+.country-tile-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.detail-content {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    width: 100%;
+}
+
+/* KARTA FOTOGRAFIE S FIXNÍM ROZMĚREM PROTI GLITCHŮM */
+.main-photo-card {
+    background-color: #ffffff;
+    border-radius: 24px;
+    padding: 20px;
+    filter: drop-shadow(0px 6px 10px rgba(0, 0, 0, 0.08));
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 570px;
+    transition: all 0.25s ease-out;
+}
+
+.main-photo-wrapper {
+    width: 100%;
+    height: 510px; /* Pevná vyvážená výška fotky */
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: #1a252f;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.main-photo-wrapper img {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain !important;
+    display: block;
+    will-change: transform, opacity, filter;
+    transition: opacity 0.22s ease-out, filter 0.22s ease-out;
+}
+
+.main-photo-wrapper img.fade-effect {
+    opacity: 0.3;
+    filter: blur(4px);
+}
+
+/* GIGANTICKÉ OVLÁDACÍ ŠIPKY (84x84px) */
+.nav-arrow-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%) scale(1);
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    border: none;
+    background-color: rgba(40, 190, 190, 0.94);
+    color: #ffffff;
+    font-size: 2.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    filter: drop-shadow(0px 8px 16px rgba(0, 0, 0, 0.3));
+    transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1), background-color 0.2s ease;
+}
+.nav-arrow-btn.prev { left: 16px; }
+.nav-arrow-btn.next { right: 16px; }
+.nav-arrow-btn:hover { background-color: rgba(40, 190, 190, 1); transform: translateY(-50%) scale(1.04); }
+.nav-arrow-btn:active { transform: translateY(-50%) scale(0.92) !important; background-color: #1ea3a3; }
+
+.main-photo-caption-box {
+    margin-top: 18px;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #1a252f;
+    line-height: 1.4;
+}
+
+.thumbnails-wrapper-row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-bottom: 40px;
+}
+
+.thumbnails-section-label {
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: #2c3e50;
+}
+
+.thumbnails-container {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    padding-bottom: 5px;
+}
+
+.thumb-item {
+    flex: 0 0 110px;
+    height: 110px;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: #1a252f;
+    border: 4px solid transparent;
+    cursor: pointer;
+}
+.thumb-item.active { border-color: #28bebe; }
+.thumb-item img { width: 100%; height: 100%; object-fit: cover; }
+
+.thumbnails-container::-webkit-scrollbar { height: 6px; }
+.thumbnails-container::-webkit-scrollbar-thumb { background-color: #cbd5e1; border-radius: 3px; }
+
+/* REZERVACE PRO SPRÁVU STROMU V ADMINU */
+.admin-body { background-color: #f0f4f8; padding: 0; overflow: auto !important; }
+.admin-auth-wrapper { width: 100vw; height: 100vh; display: flex; justify-content: center; align-items: center; }
+.admin-login-card { background: #ffffff; padding: 45px; border-radius: 24px; filter: drop-shadow(0px 6px 10px rgba(0, 0, 0, 0.08)); width: 100%; max-width: 500px; text-align: center; display: flex; flex-direction: column; gap: 25px; }
+.admin-login-card h2 { font-weight: 900; font-size: 2rem; }
+.admin-login-actions { display: flex; justify-content: center; width: 100%; }
+.admin-dashboard { padding: 40px; width: 100%; max-width: 1400px; margin: 0 auto; }
+.admin-dashboard-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; border-bottom: 3px solid #e2e8f0; padding-bottom: 20px; }
+.admin-grid-layout { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 40px; align-items: start; }
+.admin-panel-card { background: #ffffff; border-radius: 24px; padding: 35px; filter: drop-shadow(0px 6px 10px rgba(0, 0, 0, 0.08)); display: flex; flex-direction: column; gap: 20px; }
+.admin-panel-card h2 { font-weight: 900; border-bottom: 2px solid #f5f7fa; padding-bottom: 10px; }
+.form-group { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+.form-group label { font-weight: 700; color: #2c3e50; }
+input[type="text"], input[type="password"], textarea, select { width: 100%; min-height: 48px; padding: 12px; border: 2px solid #cbd5e1; border-radius: 12px; font-family: 'Montserrat', sans-serif; font-size: 1rem; color: #1a252f; background: #fff; }
+.drag-drop-zone { border: 3px dashed #cbd5e1; background-color: #f8fafc; border-radius: 16px; padding: 30px 20px; text-align: center; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.drag-drop-zone.dragover { border-color: #28bebe; background-color: #ecfdf5; }
+.uploaded-photos-preview-list { display: flex; flex-direction: column; gap: 15px; margin-top: 10px; }
+.uploaded-photo-row { display: grid; grid-template-columns: 80px 1fr auto; gap: 15px; align-items: center; background: #f1f5f9; padding: 12px; border-radius: 12px; border: 1px solid #e2e8f0; }
+.uploaded-photo-row img { width: 80px; height: 60px; object-fit: cover; border-radius: 6px; background-color: #000; }
+.admin-countries-list { display: flex; flex-direction: column; gap: 15px; }
+.admin-country-item { display: flex; flex-direction: column; gap: 10px; padding: 15px 20px; background: #f8fafc; border-radius: 16px; border: 1px solid #e2e8f0; }
+.admin-country-info { display: flex; justify-content: space-between; align-items: center; font-size: 1.1rem; font-weight: 700; }
+.admin-tree-sub-info { font-size: 0.9rem; color: #64748b; font-weight: 500; margin-left: 65px; margin-top: -10px;}
+.admin-country-tile-preview { width: 50px; height: 50px; border-radius: 8px; object-fit: cover; }
+.hidden { display: none !important; }
